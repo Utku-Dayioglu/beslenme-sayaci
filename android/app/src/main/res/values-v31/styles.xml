@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12 ve sonrası açılış ekranını kendisi çizer. -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowSplashScreenBackground">@color/acilis_zemin</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/acilis_simge</item>
+    </style>
+</resources>

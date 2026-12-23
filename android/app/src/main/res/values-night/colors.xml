@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Uygulama aydınlık temayla başlar, telefon koyu modda olsa da açılış ekranı açıktır. -->
+    <color name="acilis_zemin">#F6F8F6</color>
+</resources>

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../database.dart';
+import '../tema.dart';
 import '../veri_islemleri.dart';
 
 class HazirMenuYonetimEkrani extends StatefulWidget {
@@ -66,7 +67,7 @@ class _HazirMenuYonetimEkraniState extends State<HazirMenuYonetimEkrani> {
           TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Vazgeç')),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Sil', style: TextStyle(color: Colors.redAccent)),
+            child: Text('Sil', style: TextStyle(color: context.hata)),
           ),
         ],
       ),
@@ -122,7 +123,7 @@ class _HazirMenuYonetimEkraniState extends State<HazirMenuYonetimEkrani> {
                                 },
                               ),
                               IconButton(
-                                icon: const Icon(Icons.delete_outline, color: Colors.redAccent),
+                                icon: Icon(Icons.delete_outline, color: context.hata),
                                 onPressed: () => silmeOnayi(menu),
                               ),
                             ],
@@ -227,7 +228,7 @@ class _HazirMenuDuzenleEkraniState extends State<HazirMenuDuzenleEkrani> {
               padding: const EdgeInsets.all(16),
               child: ListView(
                 children: [
-                  const Text('İçindekiler', style: TextStyle(color: Colors.grey)),
+                  Text('İçindekiler', style: TextStyle(color: context.soluk)),
                   const SizedBox(height: 8),
                   if (ogeler.isEmpty)
                     const Text('Henüz besin eklenmedi.')
@@ -239,7 +240,7 @@ class _HazirMenuDuzenleEkraniState extends State<HazirMenuDuzenleEkrani> {
                           title: Text(besin.isim),
                           subtitle: Text('${oge.miktar.toStringAsFixed(0)} g'),
                           trailing: IconButton(
-                            icon: const Icon(Icons.close, color: Colors.redAccent),
+                            icon: Icon(Icons.close, color: context.hata),
                             onPressed: () => cikar(oge.id),
                           ),
                         ),
@@ -249,6 +250,7 @@ class _HazirMenuDuzenleEkraniState extends State<HazirMenuDuzenleEkrani> {
                   const Text('Besin Ekle', style: TextStyle(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 8),
                   TextField(
+                    textAlignVertical: TextAlignVertical.center,
                     controller: aramaController,
                     decoration: const InputDecoration(
                       hintText: 'Besin ara...',
@@ -290,7 +292,7 @@ class _HazirMenuDuzenleEkraniState extends State<HazirMenuDuzenleEkrani> {
                   if (hataMesaji != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 8),
-                      child: Text(hataMesaji!, style: const TextStyle(color: Colors.redAccent)),
+                      child: Text(hataMesaji!, style: TextStyle(color: context.hata)),
                     ),
                 ],
               ),

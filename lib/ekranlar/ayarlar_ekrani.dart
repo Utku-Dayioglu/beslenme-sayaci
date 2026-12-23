@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import '../database.dart';
+import '../tema.dart';
 import '../veri_islemleri.dart';
+import 'karsilama_ekrani.dart';
+import 'ortak.dart';
+import 'tema_ekrani.dart';
 
 class AyarlarEkrani extends StatefulWidget {
   const AyarlarEkrani({super.key});
@@ -10,306 +14,261 @@ class AyarlarEkrani extends StatefulWidget {
 }
 
 class _AyarlarEkraniState extends State<AyarlarEkrani> {
-  // Hedef
-  final hedefKaloriC = TextEditingController();
-  final hedefKarbC = TextEditingController();
-  final hedefProC = TextEditingController();
-  final hedefYagC = TextEditingController();
-  String? hedefHata;
-
-  // Profil (boy ayrı, diğerleri ölçüm)
-  final boyC = TextEditingController();
-  String cinsiyet = 'erkek';
-  final kiloC = TextEditingController();
-  final belC = TextEditingController();
-  final boyunC = TextEditingController();
-  final kalcaC = TextEditingController();
-  String? profilHata;
-
-  // Sonuçlar
-  YagOraniSonucu? yagOraniSonucu;
-  double? bki;
-  (double, double)? kiloAraligi;
-
-  // Geçmiş
-  List<Olcum> gecmis = [];
+  KullaniciHedef? hedef;
 
   @override
   void initState() {
     super.initState();
-    verileriYukle();
+    hedefDegisti.addListener(yukle);
+    yukle();
   }
 
-  Future<void> verileriYukle() async {
-    final hedef = await hedefGetir();
-    if (hedef != null) {
-      hedefKaloriC.text = hedef.kalori.toStringAsFixed(0);
-      hedefKarbC.text = hedef.karb.toStringAsFixed(0);
-      hedefProC.text = hedef.pro.toStringAsFixed(0);
-      hedefYagC.text = hedef.yag.toStringAsFixed(0);
-    }
-
-    final boy = await boyGetir();
-    if (boy != null) boyC.text = boy.toStringAsFixed(0);
-
-    final sonOlcum = await enSonOlcumGetir();
-    if (sonOlcum != null) {
-      setState(() {
-        cinsiyet = sonOlcum.cinsiyet;
-        kiloC.text = sonOlcum.kilo.toStringAsFixed(1);
-        belC.text = sonOlcum.bel?.toStringAsFixed(0) ?? '';
-        boyunC.text = sonOlcum.boyun?.toStringAsFixed(0) ?? '';
-        kalcaC.text = sonOlcum.kalca?.toStringAsFixed(0) ?? '';
-      });
-      sonuclariHesapla(sonOlcum, boy);
-    }
-
-    final g = await olcumGecmisiGetir();
-    setState(() => gecmis = g);
+  @override
+  void dispose() {
+    hedefDegisti.removeListener(yukle);
+    super.dispose();
   }
 
-  Future<void> hedefleriKaydet() async {
-    final kalori = double.tryParse(hedefKaloriC.text.trim());
-    final karb = double.tryParse(hedefKarbC.text.trim());
-    final pro = double.tryParse(hedefProC.text.trim());
-    final yag = double.tryParse(hedefYagC.text.trim());
+  Future<void> yukle() async {
+    final h = await hedefGetir();
+    if (mounted) setState(() => hedef = h);
+  }
 
-    if (kalori == null || karb == null || pro == null || yag == null) {
-      setState(() => hedefHata = 'Tüm alanlara geçerli sayılar gir.');
-      return;
-    }
-    if (kalori <= 0) {
-      setState(() => hedefHata = 'Kalori hedefi sıfırdan büyük olmalı.');
-      return;
-    }
-    if (karb < 0 || pro < 0 || yag < 0) {
-      setState(() => hedefHata = 'Negatif değer girilemez.');
-      return;
-    }
+  void hedefDuzenle() {
+    final anahtar = GlobalKey<HedefFormuState>();
+    sayfaAc<void>(
+      context,
+      'Günlük hedef',
+      (sayfa) => Column(
+        children: [
+          HedefFormu(key: anahtar),
+          const SizedBox(height: 16),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: () async {
+                if (await anahtar.currentState!.kaydet() && sayfa.mounted) {
+                  Navigator.pop(sayfa);
+                }
+              },
+              child: const Text('Kaydet'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
-    setState(() => hedefHata = null);
-    await hedefKaydet(kalori, karb, pro, yag);
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Hedefler kaydedildi.')),
+  Future<void> adDuzenle() async {
+    final ad = await isimSor(context, 'Ad', profil.value.ad ?? '', ipucu: 'Adınız');
+    if (ad != null) await profilKaydet(ad);
+  }
+
+  void ac(Widget ekran) =>
+      Navigator.push(context, MaterialPageRoute(builder: (_) => ekran));
+
+  void kaynaklariGoster() => sayfaAc<void>(
+        context,
+        'Besin değerlerinin kaynağı',
+        (_) => const Text(
+          'Besinlerin çoğunda ABD Tarım Bakanlığı\'nın (USDA) besin veri tabanındaki değerler kullanıldı. '
+          'Markalı ürünlerin değerleri paket etiketinden ya da üreticinin sitesinden alındı.\n\n'
+          'Simit, döner, köfte ve çorba gibi 25 besinin değeri tahminidir.\n\n'
+          'Hazır menülerdeki miktarlar bir porsiyon içindir. Çiğ ağırlıkla verilmiştir ve yaklaşıktır.',
+          style: TextStyle(fontSize: 15, height: 1.45),
+        ),
       );
-    }
+
+  Widget _satir(IconData simge, String ad, String? alt, VoidCallback onTap) => ListTile(
+        leading: Container(
+          width: 40,
+          height: 40,
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.secondaryContainer,
+            borderRadius: BorderRadius.circular(switch (context.tasarim) {
+              Tasarim.halka => 20,
+              Tasarim.sade => 0,
+              Tasarim.pano => 12,
+            }),
+          ),
+          child: Icon(simge, size: 21, color: Theme.of(context).colorScheme.onSecondaryContainer),
+        ),
+        title: Text(ad),
+        subtitle: alt == null ? null : Text(alt),
+        trailing: Icon(Icons.chevron_right, color: context.soluk),
+        onTap: onTap,
+      );
+
+  Widget _grup(String baslik, List<Widget> satirlar) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SizedBox(height: 22),
+          BolumBasligi(baslik),
+          const SizedBox(height: 6),
+          Card(clipBehavior: Clip.antiAlias, child: Column(children: satirlar)),
+        ],
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final h = hedef;
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+        children: [
+          const SayfaBasligi('Ayarlar'),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: hedefDuzenle,
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                    horizontal: context.tasarim == Tasarim.sade ? 0 : 18, vertical: 16),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Günlük hedef', style: TextStyle(color: context.soluk)),
+                          const SizedBox(height: 2),
+                          Text(h == null ? 'Belirlenmedi' : '${h.kalori.toStringAsFixed(0)} kcal',
+                              style: context.baslik(32)),
+                          if (h != null) ...[
+                            const SizedBox(height: 6),
+                            MakroSatiri({'pro': h.pro, 'karb': h.karb, 'yag': h.yag}),
+                          ],
+                        ],
+                      ),
+                    ),
+                    Icon(Icons.edit_outlined, color: context.vurgu),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          _grup('Hedef ve profil', [
+            _satir(Icons.calculate_outlined, 'Kalori hesaplayıcı',
+                'Ölçülerinize göre günlük hedef hesaplar', () => ac(const KaloriHesaplaEkrani())),
+            ValueListenableBuilder(
+              valueListenable: profil,
+              builder: (context, p, _) =>
+                  _satir(Icons.person_outline, 'Ad', p.ad ?? 'Girilmedi', adDuzenle),
+            ),
+          ]),
+          _grup('Uygulama', [
+            ValueListenableBuilder(
+              valueListenable: temaSecimi,
+              builder: (context, secim, _) => _satir(
+                  Icons.palette_outlined,
+                  'Görünüm',
+                  '${secim.tasarim.ad}, ${temaBul(secim.tema).ad}',
+                  () => ac(const TemaEkrani())),
+            ),
+            _satir(Icons.waving_hand_outlined, 'Tanıtım', 'Başlangıç adımlarını yeniden göster',
+                () => ac(const KarsilamaEkrani())),
+            _satir(Icons.info_outline, 'Besin değerlerinin kaynağı', null, kaynaklariGoster),
+          ]),
+        ],
+      ),
+    );
+  }
+}
+
+/// Kalori ve makro hedefi kutuları. Kayıtlı hedefle dolu gelir.
+class HedefFormu extends StatefulWidget {
+  const HedefFormu({super.key});
+
+  @override
+  State<HedefFormu> createState() => HedefFormuState();
+}
+
+class HedefFormuState extends State<HedefFormu> {
+  final kaloriC = TextEditingController();
+  final proC = TextEditingController();
+  final karbC = TextEditingController();
+  final yagC = TextEditingController();
+  String? hata;
+  String ilkHal = '|||';
+
+  String get _hal => [kaloriC, proC, karbC, yagC].map((c) => c.text.trim()).join('|');
+  bool get degisti => _hal != ilkHal;
+
+  @override
+  void initState() {
+    super.initState();
+    hedefDegisti.addListener(_yukle);
+    _yukle();
   }
 
-  void sonuclariHesapla(Olcum olcum, double? boy) {
+  @override
+  void dispose() {
+    hedefDegisti.removeListener(_yukle);
+    for (final c in [kaloriC, proC, karbC, yagC]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  Future<void> _yukle() async {
+    final h = await hedefGetir();
+    if (h == null || !mounted) return;
     setState(() {
-      yagOraniSonucu = vucutYagOraniHesapla(olcum, boy);
-      bki = (boy != null && boy > 0) ? bkiHesapla(boy, olcum.kilo) : null;
-      kiloAraligi = (boy != null && boy > 0) ? kiloAraligiHesapla(boy) : null;
+      kaloriC.text = h.kalori.toStringAsFixed(0);
+      proC.text = h.pro.toStringAsFixed(0);
+      karbC.text = h.karb.toStringAsFixed(0);
+      yagC.text = h.yag.toStringAsFixed(0);
+      ilkHal = _hal;
+      hata = null;
     });
   }
 
-  Future<void> olcumKaydetVeHesapla() async {
-    final kilo = double.tryParse(kiloC.text.trim());
-    final boy = double.tryParse(boyC.text.trim());
-    final bel = double.tryParse(belC.text.trim());
-    final boyun = double.tryParse(boyunC.text.trim());
-    final kalcaMetin = kalcaC.text.trim();
-    final kalca = kalcaMetin.isEmpty ? null : double.tryParse(kalcaMetin);
-
-    if (kilo == null || kilo <= 0) {
-      setState(() => profilHata = 'Kilo alanı zorunlu ve sıfırdan büyük olmalı.');
-      return;
+  Future<bool> kaydet() async {
+    final [kalori, pro, karb, yag] =
+        [for (final c in [kaloriC, proC, karbC, yagC]) sayiOku(c.text.trim())];
+    if (kalori == null || karb == null || pro == null || yag == null) {
+      setState(() => hata = 'Tüm alanlara geçerli bir sayı girin.');
+      return false;
     }
-
-    setState(() => profilHata = null);
-
-    if (boy != null && boy > 0) await boyKaydet(boy);
-
-    await olcumKaydet(
-      cinsiyet: cinsiyet,
-      kilo: kilo,
-      bel: (bel != null && bel > 0) ? bel : null,
-      boyun: (boyun != null && boyun > 0) ? boyun : null,
-      kalca: kalca,
-    );
-
-    final sonOlcum = await enSonOlcumGetir();
-    final guncellBoy = await boyGetir();
-    if (sonOlcum != null) sonuclariHesapla(sonOlcum, guncellBoy);
-
-    final g = await olcumGecmisiGetir();
-    setState(() => gecmis = g);
-
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Ölçüm kaydedildi.')),
-      );
+    if (kalori <= 0) {
+      setState(() => hata = 'Kalori hedefi sıfırdan büyük olmalı.');
+      return false;
     }
+    if (karb < 0 || pro < 0 || yag < 0) {
+      setState(() => hata = 'Negatif değer girilemez.');
+      return false;
+    }
+    await hedefKaydet(kalori, karb, pro, yag);
+    return true;
   }
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: ListView(
+    Widget kutu(TextEditingController c, String etiket) => TextField(
+          controller: c,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          decoration: InputDecoration(labelText: etiket),
+        );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        kutu(kaloriC, 'Kalori (kcal)'),
+        const SizedBox(height: 10),
+        Row(
           children: [
-            const Text('Ayarlar', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 20),
-
-            // ---- Günlük Hedefler ----
-            const Text('Günlük Hedeflerin', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 8),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(12.0),
-                child: Column(
-                  children: [
-                    TextField(controller: hedefKaloriC, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Kalori (kcal)')),
-                    TextField(controller: hedefKarbC, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Karbonhidrat (g)')),
-                    TextField(controller: hedefProC, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Protein (g)')),
-                    TextField(controller: hedefYagC, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Yağ (g)')),
-                    if (hedefHata != null)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 8),
-                        child: Text(hedefHata!, style: const TextStyle(color: Colors.redAccent)),
-                      ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: 8),
-            ElevatedButton(
-              onPressed: hedefleriKaydet,
-              style: ElevatedButton.styleFrom(minimumSize: const Size.fromHeight(44)),
-              child: const Text('Hedefleri Kaydet'),
-              
-            ),
-            const SizedBox(height: 8),
-            ElevatedButton.icon(
-              onPressed: () => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const KaloriHesaplaEkrani()),
-              ).then((_) => verileriYukle()),
-              icon: const Icon(Icons.calculate),
-              label: const Text('Kalori Hesaplayıcı'),
-              style: ElevatedButton.styleFrom(minimumSize: const Size.fromHeight(44)),
-            ),
-
-            const SizedBox(height: 24),
-
-            // ---- Günlük Ölçüm ----
-            const Text('Günlük Ölçüm', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 4),
-            const Text('Her gün kaydettiğin ölçümler geçmişe eklenir.', style: TextStyle(fontSize: 12, color: Colors.grey)),
-            const SizedBox(height: 8),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(12.0),
-                child: Column(
-                  children: [
-                    SegmentedButton<String>(
-                      segments: const [
-                        ButtonSegment(value: 'erkek', label: Text('Erkek')),
-                        ButtonSegment(value: 'kadin', label: Text('Kadın')),
-                      ],
-                      selected: {cinsiyet},
-                      onSelectionChanged: (s) => setState(() => cinsiyet = s.first),
-                    ),
-                    const SizedBox(height: 8),
-                    TextField(controller: boyC, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Boy (cm) — değişmiyorsa tekrar girme')),
-                    TextField(controller: kiloC, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Kilo (kg) — zorunlu')),
-                    TextField(controller: belC, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Bel Çevresi (cm) — opsiyonel')),
-                    TextField(controller: boyunC, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Boyun Çevresi (cm) — opsiyonel')),
-                    TextField(controller: kalcaC, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Kalça Çevresi (cm) — sadece kadın')),
-                    if (profilHata != null)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 8),
-                        child: Text(profilHata!, style: const TextStyle(color: Colors.redAccent)),
-                      ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: 8),
-            ElevatedButton(
-              onPressed: olcumKaydetVeHesapla,
-              style: ElevatedButton.styleFrom(minimumSize: const Size.fromHeight(44)),
-              child: const Text('Ölçümü Kaydet'),
-            ),
-
-            const SizedBox(height: 16),
-
-            // ---- Hesaplanan Sonuçlar ----
-            if (yagOraniSonucu != null) ...[
-              if (yagOraniSonucu!.deger != null)
-                Card(
-                  child: ListTile(
-                    title: const Text('Vücut Yağ Oranı', style: TextStyle(fontSize: 12, color: Colors.grey)),
-                    subtitle: Text(
-                      '%${yagOraniSonucu!.deger}  ·  ${siniflandirmaGetir(cinsiyet, yagOraniSonucu!.deger!)}',
-                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                    ),
-                  ),
-                )
-              else
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(12.0),
-                    child: Row(
-                      children: [
-                        const Icon(Icons.info_outline, color: Colors.orangeAccent, size: 18),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            yagOraniSonucu!.eksikSebep ?? '',
-                            style: const TextStyle(color: Colors.orangeAccent, fontSize: 13),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-            ],
-
-            if (bki != null)
-              Card(
-                child: ListTile(
-                  title: const Text('BKİ', style: TextStyle(fontSize: 12, color: Colors.grey)),
-                  subtitle: Text('$bki', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-                ),
-              ),
-
-            if (kiloAraligi != null)
-              Card(
-                child: ListTile(
-                  title: const Text('İdeal Kilo Aralığın', style: TextStyle(fontSize: 12, color: Colors.grey)),
-                  subtitle: Text(
-                    '${kiloAraligi!.$1} kg – ${kiloAraligi!.$2} kg',
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                  ),
-                ),
-              ),
-
-            const SizedBox(height: 24),
-
-            // ---- Ölçüm Geçmişi ----
-            if (gecmis.isNotEmpty) ...[
-              const Text('Ölçüm Geçmişi', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-              const SizedBox(height: 8),
-              ...gecmis.map((o) => Card(
-                    child: ListTile(
-                      title: Text(o.tarih, style: const TextStyle(fontWeight: FontWeight.bold)),
-                      subtitle: Text(
-                        '${o.kilo} kg'
-                        '${o.bel != null ? '  ·  Bel: ${o.bel} cm' : ''}'
-                        '${o.boyun != null ? '  ·  Boyun: ${o.boyun} cm' : ''}'
-                        '${o.kalca != null ? '  ·  Kalça: ${o.kalca} cm' : ''}',
-                      ),
-                    ),
-                  )),
-            ],
-
-            const SizedBox(height: 20),
+            Expanded(child: kutu(proC, 'Protein (g)')),
+            const SizedBox(width: 10),
+            Expanded(child: kutu(karbC, 'Karb. (g)')),
+            const SizedBox(width: 10),
+            Expanded(child: kutu(yagC, 'Yağ (g)')),
           ],
         ),
-      ),
+        if (hata != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: Text(hata!, style: TextStyle(color: context.hata)),
+          ),
+      ],
     );
   }
 }
@@ -341,7 +300,7 @@ class _KaloriHesaplaEkraniState extends State<KaloriHesaplaEkrani> {
   Future<void> _verileriYukle() async {
     final sonOlcum = await enSonOlcumGetir();
     final boy = await boyGetir();
-    if (sonOlcum != null) {
+    if (sonOlcum != null && mounted) {
       final yagSonucu = vucutYagOraniHesapla(sonOlcum, boy);
       setState(() {
         mevcutKilo = sonOlcum.kilo;
@@ -352,11 +311,11 @@ class _KaloriHesaplaEkraniState extends State<KaloriHesaplaEkrani> {
 
   void hesapla() {
     if (mevcutKilo == null) {
-      setState(() => hata = 'Önce Ayarlar\'dan kilo girmelisin.');
+      setState(() => hata = 'Önce Vücut sekmesinden kilonuzu girin.');
       return;
     }
     if (mevcutYagOrani == null) {
-      setState(() => hata = 'Yağ oranı hesaplanamadı. Bel, boyun (kadınlarda kalça) ve boy ölçülerini Ayarlar\'dan gir.');
+      setState(() => hata = 'Yağ oranı hesaplanamadı. Vücut sekmesinden boy, bel ve boyun ölçülerinizi (kadınlarda kalça da) girin.');
       return;
     }
 
@@ -376,7 +335,7 @@ class _KaloriHesaplaEkraniState extends State<KaloriHesaplaEkrani> {
     await hedefKaydet(sonuc!['kalori']!, sonuc!['karb']!, sonuc!['pro']!, sonuc!['yag']!);
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Günlük hedef güncellendi!')),
+        const SnackBar(content: Text('Günlük hedef güncellendi.')),
       );
       Navigator.pop(context);
     }
@@ -385,7 +344,7 @@ class _KaloriHesaplaEkraniState extends State<KaloriHesaplaEkrani> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Kalori Hesaplayıcı')),
+      appBar: AppBar(title: const Text('Kalori hesaplayıcı')),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: ListView(
@@ -393,80 +352,62 @@ class _KaloriHesaplaEkraniState extends State<KaloriHesaplaEkrani> {
             if (mevcutKilo != null)
               Card(
                 child: ListTile(
-                  title: const Text('Mevcut bilgilerin', style: TextStyle(fontSize: 12, color: Colors.grey)),
+                  title: Text('Son ölçüm', style: TextStyle(fontSize: 12, color: context.soluk)),
                   subtitle: Text(
-                    '${mevcutKilo} kg  ·  ${mevcutYagOrani != null ? '%$mevcutYagOrani yağ oranı' : 'Yağ oranı eksik'}',
+                    '${sayiYaz(mevcutKilo!)} kg · ${mevcutYagOrani != null ? '%${sayiYaz(mevcutYagOrani!)} yağ oranı' : 'yağ oranı hesaplanmadı'}',
                     style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
                 ),
               ),
 
             const SizedBox(height: 16),
-            const Text('Aktivite Düzeyi', style: TextStyle(fontWeight: FontWeight.bold)),
+            const BolumBasligi('Hareket düzeyi'),
             const SizedBox(height: 8),
-            ...aktiviteDuzeyleri.asMap().entries.map((e) => RadioListTile<int>(
-                  title: Text(e.value.$1, style: const TextStyle(fontSize: 14)),
-                  value: e.key,
-                  groupValue: seciliAktivite,
-                  onChanged: (v) => setState(() => seciliAktivite = v!),
-                )),
+            for (final (i, s) in aktiviteDuzeyleri.indexed)
+              _Secenek(
+                metin: s.$1,
+                secili: i == seciliAktivite,
+                onTap: () => setState(() {
+                  seciliAktivite = i;
+                  sonuc = null; // Eski seçimin sonucu kaydedilmesin.
+                }),
+              ),
 
             const SizedBox(height: 16),
-            const Text('Amacın', style: TextStyle(fontWeight: FontWeight.bold)),
+            const BolumBasligi('Amaç'),
             const SizedBox(height: 8),
-            ...hedefAyarlari.asMap().entries.map((e) => RadioListTile<int>(
-                  title: Text(e.value.$1, style: const TextStyle(fontSize: 14)),
-                  value: e.key,
-                  groupValue: seciliHedef,
-                  onChanged: (v) => setState(() => seciliHedef = v!),
-                )),
+            for (final (i, s) in hedefAyarlari.indexed)
+              _Secenek(
+                metin: s.$1,
+                secili: i == seciliHedef,
+                onTap: () => setState(() {
+                  seciliHedef = i;
+                  sonuc = null; // Eski seçimin sonucu kaydedilmesin.
+                }),
+              ),
 
             if (hata != null)
               Padding(
                 padding: const EdgeInsets.only(top: 8),
-                child: Text(hata!, style: const TextStyle(color: Colors.redAccent)),
+                child: Text(hata!, style: TextStyle(color: context.hata)),
               ),
 
             const SizedBox(height: 16),
             ElevatedButton(
               onPressed: hesapla,
-              style: ElevatedButton.styleFrom(minimumSize: const Size.fromHeight(44)),
+              style: ElevatedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
               child: const Text('Hesapla'),
             ),
 
             if (sonuc != null) ...[
               const SizedBox(height: 16),
-              GridView.count(
-                crossAxisCount: 2,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                childAspectRatio: 1.6,
-                mainAxisSpacing: 8,
-                crossAxisSpacing: 8,
-                children: [
-                  ('Kalori', '${sonuc!['kalori']!.toStringAsFixed(0)} kcal'),
-                  ('Protein', '${sonuc!['pro']!.toStringAsFixed(0)} g'),
-                  ('Karbonhidrat', '${sonuc!['karb']!.toStringAsFixed(0)} g'),
-                  ('Yağ', '${sonuc!['yag']!.toStringAsFixed(0)} g'),
-                ].map((v) => Card(
-                      child: Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(v.$1, style: const TextStyle(fontSize: 12, color: Colors.grey)),
-                            const SizedBox(height: 4),
-                            Text(v.$2, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-                          ],
-                        ),
-                      ),
-                    )).toList(),
-              ),
+              MakroOzeti(sonuc!),
               const SizedBox(height: 12),
               ElevatedButton.icon(
                 onPressed: hedefeYaz,
                 icon: const Icon(Icons.check),
-                label: const Text('Günlük Hedef Olarak Kaydet'),
-                style: ElevatedButton.styleFrom(minimumSize: const Size.fromHeight(44)),
+                label: const Text('Günlük hedef olarak kaydet'),
+                style: ElevatedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
               ),
             ],
 
@@ -478,3 +419,25 @@ class _KaloriHesaplaEkraniState extends State<KaloriHesaplaEkrani> {
   }
 }
 
+class _Secenek extends StatelessWidget {
+  final String metin;
+  final bool secili;
+  final VoidCallback onTap;
+  const _Secenek({required this.metin, required this.secili, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        selected: secili,
+        child: Card(
+          clipBehavior: Clip.antiAlias,
+          color: secili ? Theme.of(context).colorScheme.secondaryContainer : null,
+          child: ListTile(
+            title: Text(metin, style: const TextStyle(fontSize: 15)),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+            trailing: Icon(secili ? Icons.check_circle : Icons.circle_outlined,
+                color: secili ? context.vurgu : context.soluk),
+            onTap: onTap,
+          ),
+        ),
+      );
+}

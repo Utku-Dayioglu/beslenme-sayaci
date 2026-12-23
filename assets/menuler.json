@@ -1,204 +1,87 @@
 [
-  {
-    "menu_adi": "Türk Kahvaltısı",
-    "ogeler": [
-      {
-        "besin_isim": "Yumurta, Tam",
-        "miktar": 110
-      },
-      {
-        "besin_isim": "Beyaz Peynir",
-        "miktar": 50
-      },
-      {
-        "besin_isim": "Domates",
-        "miktar": 80
-      },
-      {
-        "besin_isim": "Salatalık",
-        "miktar": 60
-      },
-      {
-        "besin_isim": "Beyaz Ekmek",
-        "miktar": 60
-      }
-    ]
-  },
-  {
-    "menu_adi": "Sütlü Yulaf",
-    "ogeler": [
-      {
-        "besin_isim": "Yulaf Ezmesi, Çiğ",
-        "miktar": 60
-      },
-      {
-        "besin_isim": "Tam Yağlı Süt",
-        "miktar": 200
-      },
-      {
-        "besin_isim": "Muz",
-        "miktar": 100
-      },
-      {
-        "besin_isim": "Bal",
-        "miktar": 15
-      }
-    ]
-  },
-  {
-    "menu_adi": "Öğle Tabağı",
-    "ogeler": [
-      {
-        "besin_isim": "Beyaz Pirinç, Pişmiş",
-        "miktar": 150
-      },
-      {
-        "besin_isim": "Tavuk Göğsü, Pişmiş",
-        "miktar": 150
-      },
-      {
-        "besin_isim": "Domates",
-        "miktar": 80
-      },
-      {
-        "besin_isim": "Salatalık",
-        "miktar": 60
-      },
-      {
-        "besin_isim": "Zeytinyağı",
-        "miktar": 10
-      }
-    ]
-  },
-  {
-    "menu_adi": "Makarna",
-    "ogeler": [
-      {
-        "besin_isim": "Makarna, Pişmiş",
-        "miktar": 200
-      },
-      {
-        "besin_isim": "Dana Kıyma, Pişmiş",
-        "miktar": 100
-      },
-      {
-        "besin_isim": "Domates",
-        "miktar": 100
-      }
-    ]
-  },
-  {
-    "menu_adi": "Mercimek Çorbası",
-    "ogeler": [
-      {
-        "besin_isim": "Mercimek, Pişmiş",
-        "miktar": 150
-      },
-      {
-        "besin_isim": "Beyaz Ekmek",
-        "miktar": 60
-      },
-      {
-        "besin_isim": "Limon",
-        "miktar": 20
-      }
-    ]
-  },
-  {
-    "menu_adi": "Sandviç",
-    "ogeler": [
-      {
-        "besin_isim": "Beyaz Ekmek",
-        "miktar": 80
-      },
-      {
-        "besin_isim": "Kaşar Peyniri",
-        "miktar": 40
-      },
-      {
-        "besin_isim": "Domates",
-        "miktar": 60
-      },
-      {
-        "besin_isim": "Salatalık",
-        "miktar": 40
-      }
-    ]
-  },
-  {
-    "menu_adi": "Yoğurt Tabağı",
-    "ogeler": [
-      {
-        "besin_isim": "Tam Yağlı Yoğurt",
-        "miktar": 200
-      },
-      {
-        "besin_isim": "Muz",
-        "miktar": 100
-      },
-      {
-        "besin_isim": "Bal",
-        "miktar": 15
-      },
-      {
-        "besin_isim": "Yulaf Ezmesi, Çiğ",
-        "miktar": 30
-      }
-    ]
-  },
-  {
-    "menu_adi": "Ev Yemeği",
-    "ogeler": [
-      {
-        "besin_isim": "Köfte, Pişmiş",
-        "miktar": 150
-      },
-      {
-        "besin_isim": "Bulgur, Pişmiş",
-        "miktar": 150
-      },
-      {
-        "besin_isim": "Domates",
-        "miktar": 80
-      },
-      {
-        "besin_isim": "Salatalık",
-        "miktar": 60
-      }
-    ]
-  },
-  {
-    "menu_adi": "Hızlı Öğün",
-    "ogeler": [
-      {
-        "besin_isim": "Yumurta, Tam",
-        "miktar": 110
-      },
-      {
-        "besin_isim": "Beyaz Ekmek",
-        "miktar": 60
-      },
-      {
-        "besin_isim": "Ayran",
-        "miktar": 200
-      }
-    ]
-  },
-  {
-    "menu_adi": "Ezogelin Çorbası",
-    "ogeler": [
-      {
-        "besin_isim": "Mercimek, Pişmiş",
-        "miktar": 150
-      },
-      {
-        "besin_isim": "Bulgur, Pişmiş",
-        "miktar": 50
-      },
-      {
-        "besin_isim": "Beyaz Ekmek",
-        "miktar": 60
-      }
-    ]
-  }
+  {"id": "hazir_turk_kahvaltisi", "menu_adi": "Türk Kahvaltısı", "kategori": "Kahvaltı", "ogeler": [{"besin_id": "yumurta_haslanmis", "miktar": 104}, {"besin_id": "beyaz_peynir", "miktar": 50}, {"besin_id": "domates", "miktar": 61.5}, {"besin_id": "salatalik", "miktar": 60}, {"besin_id": "beyaz_ekmek", "miktar": 58}]},
+  {"id": "hazir_sutlu_yulaf", "menu_adi": "Sütlü Yulaf", "kategori": "Kahvaltı", "ogeler": [{"besin_id": "yulaf_ezmesi_cig", "miktar": 60}, {"besin_id": "tam_yagli_sut", "miktar": 200}, {"besin_id": "muz", "miktar": 118}, {"besin_id": "bal", "miktar": 21}]},
+  {"id": "hazir_sandvic", "menu_adi": "Sandviç", "kategori": "Kahvaltı", "ogeler": [{"besin_id": "beyaz_ekmek", "miktar": 58}, {"besin_id": "kasar_peyniri", "miktar": 40}, {"besin_id": "domates", "miktar": 61.5}, {"besin_id": "salatalik", "miktar": 40}]},
+  {"id": "hazir_yogurt_tabagi", "menu_adi": "Yoğurt Tabağı", "kategori": "Kahvaltı", "ogeler": [{"besin_id": "tam_yagli_yogurt", "miktar": 200}, {"besin_id": "muz", "miktar": 118}, {"besin_id": "yulaf_ezmesi_cig", "miktar": 30}, {"besin_id": "bal", "miktar": 21}]},
+  {"id": "hazir_hizli_ogun", "menu_adi": "Hızlı Öğün", "kategori": "Kahvaltı", "ogeler": [{"besin_id": "yumurta_haslanmis", "miktar": 104}, {"besin_id": "beyaz_ekmek", "miktar": 58}, {"besin_id": "ayran", "miktar": 200}]},
+  {"id": "hazir_menemen", "menu_adi": "Menemen", "kategori": "Kahvaltı", "ogeler": [{"besin_id": "yumurta_tam", "miktar": 104}, {"besin_id": "domates", "miktar": 184.5}, {"besin_id": "sivri_biber", "miktar": 45}, {"besin_id": "tereyagi", "miktar": 7}, {"besin_id": "zeytinyagi", "miktar": 4.55}, {"besin_id": "pul_biber", "miktar": 1}, {"besin_id": "beyaz_ekmek", "miktar": 58}]},
+  {"id": "hazir_sucuklu_yumurta", "menu_adi": "Sucuklu Yumurta", "kategori": "Kahvaltı", "ogeler": [{"besin_id": "yumurta_tam", "miktar": 104}, {"besin_id": "sucuk", "miktar": 50}, {"besin_id": "tereyagi", "miktar": 5}, {"besin_id": "beyaz_ekmek", "miktar": 58}]},
+  {"id": "hazir_peynirli_omlet", "menu_adi": "Peynirli Omlet", "kategori": "Kahvaltı", "ogeler": [{"besin_id": "yumurta_tam", "miktar": 156}, {"besin_id": "beyaz_peynir", "miktar": 40}, {"besin_id": "tereyagi", "miktar": 7}, {"besin_id": "beyaz_ekmek", "miktar": 29}]},
+  {"id": "hazir_mantarli_omlet", "menu_adi": "Mantarlı Omlet", "kategori": "Kahvaltı", "ogeler": [{"besin_id": "yumurta_tam", "miktar": 156}, {"besin_id": "mantar", "miktar": 100}, {"besin_id": "zeytinyagi", "miktar": 9.1}, {"besin_id": "maydanoz", "miktar": 5}]},
+  {"id": "hazir_cilbir", "menu_adi": "Çılbır", "kategori": "Kahvaltı", "ogeler": [{"besin_id": "yumurta_tam", "miktar": 104}, {"besin_id": "suzme_yogurt", "miktar": 200}, {"besin_id": "sarimsak", "miktar": 3}, {"besin_id": "sirke", "miktar": 15.15}, {"besin_id": "tereyagi", "miktar": 14}, {"besin_id": "pul_biber", "miktar": 1}]},
+  {"id": "hazir_kasarli_tost", "menu_adi": "Kaşarlı Tost", "kategori": "Kahvaltı", "ogeler": [{"besin_id": "beyaz_ekmek", "miktar": 58}, {"besin_id": "kasar_peyniri", "miktar": 50}, {"besin_id": "tereyagi", "miktar": 5}]},
+  {"id": "hazir_sucuklu_kasarli_tost", "menu_adi": "Sucuklu Kaşarlı Tost", "kategori": "Kahvaltı", "ogeler": [{"besin_id": "beyaz_ekmek", "miktar": 58}, {"besin_id": "kasar_peyniri", "miktar": 40}, {"besin_id": "sucuk", "miktar": 30}, {"besin_id": "tereyagi", "miktar": 5}]},
+  {"id": "hazir_avokadolu_yumurtali_tost", "menu_adi": "Avokadolu Yumurtalı Tost", "kategori": "Kahvaltı", "ogeler": [{"besin_id": "tam_bugday_ekmegi", "miktar": 64}, {"besin_id": "avokado", "miktar": 100.5}, {"besin_id": "yumurta_haslanmis", "miktar": 104}, {"besin_id": "limon", "miktar": 21}]},
+  {"id": "hazir_fistik_ezmeli_muzlu_ekmek", "menu_adi": "Fıstık Ezmeli Muzlu Ekmek", "kategori": "Kahvaltı", "ogeler": [{"besin_id": "tam_bugday_ekmegi", "miktar": 64}, {"besin_id": "fistik_ezmesi", "miktar": 32}, {"besin_id": "muz", "miktar": 118}]},
+  {"id": "hazir_fistik_ezmeli_muzlu_yulaf", "menu_adi": "Fıstık Ezmeli Muzlu Yulaf", "kategori": "Kahvaltı", "ogeler": [{"besin_id": "yulaf_ezmesi_cig", "miktar": 60}, {"besin_id": "yarim_yagli_sut", "miktar": 200}, {"besin_id": "fistik_ezmesi", "miktar": 16}, {"besin_id": "muz", "miktar": 118}]},
+  {"id": "hazir_muzlu_pancake", "menu_adi": "Muzlu Pancake", "kategori": "Kahvaltı", "ogeler": [{"besin_id": "un_bugday", "miktar": 50}, {"besin_id": "yumurta_tam", "miktar": 52}, {"besin_id": "yarim_yagli_sut", "miktar": 80}, {"besin_id": "tereyagi", "miktar": 5}, {"besin_id": "muz", "miktar": 118}, {"besin_id": "bal", "miktar": 21}]},
+  {"id": "hazir_granolali_yogurt_kasesi", "menu_adi": "Granolalı Yoğurt Kasesi", "kategori": "Kahvaltı", "ogeler": [{"besin_id": "suzme_yogurt", "miktar": 150}, {"besin_id": "granola", "miktar": 40}, {"besin_id": "cilek", "miktar": 100}, {"besin_id": "bal", "miktar": 10.5}]},
+  {"id": "hazir_makarna", "menu_adi": "Makarna", "kategori": "Makarna", "ogeler": [{"besin_id": "makarna_cig", "miktar": 100}, {"besin_id": "dana_kiyma_20_yagli_cig", "miktar": 100}, {"besin_id": "domates", "miktar": 123}, {"besin_id": "zeytinyagi", "miktar": 9.1}]},
+  {"id": "hazir_kremali_mantarli_makarna", "menu_adi": "Kremalı Mantarlı Makarna", "kategori": "Makarna", "ogeler": [{"besin_id": "makarna_cig", "miktar": 100}, {"besin_id": "mantar", "miktar": 200}, {"besin_id": "krema", "miktar": 101}, {"besin_id": "tereyagi", "miktar": 7}, {"besin_id": "sarimsak", "miktar": 3}]},
+  {"id": "hazir_kremali_mantarli_tavuklu_makarna", "menu_adi": "Kremalı Mantarlı Tavuklu Makarna", "kategori": "Makarna", "ogeler": [{"besin_id": "makarna_cig", "miktar": 100}, {"besin_id": "tavuk_gogsu_cig", "miktar": 120}, {"besin_id": "mantar", "miktar": 150}, {"besin_id": "krema", "miktar": 101}, {"besin_id": "tereyagi", "miktar": 7}, {"besin_id": "sarimsak", "miktar": 3}]},
+  {"id": "hazir_domates_soslu_makarna", "menu_adi": "Domates Soslu Makarna", "kategori": "Makarna", "ogeler": [{"besin_id": "makarna_cig", "miktar": 100}, {"besin_id": "domates_sosu", "miktar": 156}, {"besin_id": "zeytinyagi", "miktar": 9.1}, {"besin_id": "sarimsak", "miktar": 3}]},
+  {"id": "hazir_bolonez_soslu_makarna", "menu_adi": "Bolonez Soslu Makarna", "kategori": "Makarna", "ogeler": [{"besin_id": "makarna_cig", "miktar": 100}, {"besin_id": "dana_kiyma_20_yagli_cig", "miktar": 100}, {"besin_id": "domates_sosu", "miktar": 156}, {"besin_id": "sogan", "miktar": 55}, {"besin_id": "havuc", "miktar": 30.5}, {"besin_id": "sarimsak", "miktar": 3}, {"besin_id": "zeytinyagi", "miktar": 4.55}]},
+  {"id": "hazir_acili_domates_soslu_tavuklu_makarna", "menu_adi": "Acılı Domates Soslu Tavuklu Makarna", "kategori": "Makarna", "ogeler": [{"besin_id": "makarna_cig", "miktar": 100}, {"besin_id": "tavuk_gogsu_cig", "miktar": 120}, {"besin_id": "domates_sosu", "miktar": 156}, {"besin_id": "zeytinyagi", "miktar": 9.1}, {"besin_id": "sarimsak", "miktar": 3}, {"besin_id": "pul_biber", "miktar": 1}]},
+  {"id": "hazir_yogurtlu_makarna", "menu_adi": "Yoğurtlu Makarna", "kategori": "Makarna", "ogeler": [{"besin_id": "makarna_cig", "miktar": 100}, {"besin_id": "tam_yagli_yogurt", "miktar": 150}, {"besin_id": "tereyagi", "miktar": 10}, {"besin_id": "sarimsak", "miktar": 3}, {"besin_id": "pul_biber", "miktar": 1}]},
+  {"id": "hazir_peynirli_makarna", "menu_adi": "Peynirli Makarna", "kategori": "Makarna", "ogeler": [{"besin_id": "makarna_cig", "miktar": 100}, {"besin_id": "beyaz_peynir", "miktar": 60}, {"besin_id": "tereyagi", "miktar": 10}, {"besin_id": "maydanoz", "miktar": 5}]},
+  {"id": "hazir_ton_balikli_makarna", "menu_adi": "Ton Balıklı Makarna", "kategori": "Makarna", "ogeler": [{"besin_id": "makarna_cig", "miktar": 100}, {"besin_id": "ton_baligi_konserve_suda", "miktar": 80}, {"besin_id": "misir", "miktar": 40}, {"besin_id": "zeytinyagi", "miktar": 9.1}]},
+  {"id": "hazir_kremali_somonlu_makarna", "menu_adi": "Kremalı Somonlu Makarna", "kategori": "Makarna", "ogeler": [{"besin_id": "makarna_cig", "miktar": 100}, {"besin_id": "somon_cig", "miktar": 120}, {"besin_id": "krema", "miktar": 101}, {"besin_id": "sarimsak", "miktar": 3}, {"besin_id": "dereotu", "miktar": 3}, {"besin_id": "limon", "miktar": 21}]},
+  {"id": "hazir_sebzeli_makarna", "menu_adi": "Sebzeli Makarna", "kategori": "Makarna", "ogeler": [{"besin_id": "makarna_cig", "miktar": 100}, {"besin_id": "kabak", "miktar": 98}, {"besin_id": "kirmizi_biber", "miktar": 59.5}, {"besin_id": "domates", "miktar": 123}, {"besin_id": "sarimsak", "miktar": 3}, {"besin_id": "zeytinyagi", "miktar": 13.65}]},
+  {"id": "hazir_ogle_tabagi", "menu_adi": "Öğle Tabağı", "kategori": "Tavuk ve Hindi", "ogeler": [{"besin_id": "beyaz_pirinc_cig", "miktar": 60}, {"besin_id": "tavuk_gogsu_cig", "miktar": 200}, {"besin_id": "domates", "miktar": 61.5}, {"besin_id": "salatalik", "miktar": 60}, {"besin_id": "zeytinyagi", "miktar": 9.1}]},
+  {"id": "hazir_tavuklu_pilav", "menu_adi": "Tavuklu Pilav", "kategori": "Tavuk ve Hindi", "ogeler": [{"besin_id": "beyaz_pirinc_cig", "miktar": 75}, {"besin_id": "tavuk_gogsu_cig", "miktar": 100}, {"besin_id": "nohut_cig", "miktar": 15}, {"besin_id": "tereyagi", "miktar": 10}]},
+  {"id": "hazir_tavuk_sote_ve_pilav", "menu_adi": "Tavuk Sote ve Pilav", "kategori": "Tavuk ve Hindi", "ogeler": [{"besin_id": "tavuk_gogsu_cig", "miktar": 150}, {"besin_id": "sogan", "miktar": 55}, {"besin_id": "yesil_biber", "miktar": 59.5}, {"besin_id": "kirmizi_biber", "miktar": 29.75}, {"besin_id": "domates", "miktar": 61.5}, {"besin_id": "zeytinyagi", "miktar": 13.65}, {"besin_id": "beyaz_pirinc_cig", "miktar": 60}, {"besin_id": "tereyagi", "miktar": 5}]},
+  {"id": "hazir_kremali_mantarli_tavuk_ve_pilav", "menu_adi": "Kremalı Mantarlı Tavuk ve Pilav", "kategori": "Tavuk ve Hindi", "ogeler": [{"besin_id": "tavuk_gogsu_cig", "miktar": 150}, {"besin_id": "mantar", "miktar": 150}, {"besin_id": "krema", "miktar": 75.75}, {"besin_id": "tereyagi", "miktar": 7}, {"besin_id": "sarimsak", "miktar": 3}, {"besin_id": "beyaz_pirinc_cig", "miktar": 60}]},
+  {"id": "hazir_firinda_tavuk_but_ve_patates", "menu_adi": "Fırında Tavuk But ve Patates", "kategori": "Tavuk ve Hindi", "ogeler": [{"besin_id": "tavuk_but_cig", "miktar": 250}, {"besin_id": "patates_cig", "miktar": 213}, {"besin_id": "zeytinyagi", "miktar": 9.1}, {"besin_id": "sarimsak", "miktar": 3}]},
+  {"id": "hazir_tavuklu_bulgur_kasesi", "menu_adi": "Tavuklu Bulgur Kasesi", "kategori": "Tavuk ve Hindi", "ogeler": [{"besin_id": "tavuk_gogsu_cig", "miktar": 150}, {"besin_id": "bulgur_cig", "miktar": 60}, {"besin_id": "brokoli", "miktar": 100}, {"besin_id": "havuc", "miktar": 61}, {"besin_id": "zeytinyagi", "miktar": 9.1}]},
+  {"id": "hazir_tavuk_durum", "menu_adi": "Tavuk Dürüm", "kategori": "Tavuk ve Hindi", "ogeler": [{"besin_id": "lavas", "miktar": 70}, {"besin_id": "tavuk_gogsu_cig", "miktar": 150}, {"besin_id": "marul", "miktar": 24}, {"besin_id": "domates", "miktar": 61.5}, {"besin_id": "tam_yagli_yogurt", "miktar": 40}, {"besin_id": "zeytinyagi", "miktar": 4.55}]},
+  {"id": "hazir_tavuklu_eriste_tavasi", "menu_adi": "Tavuklu Erişte Tavası", "kategori": "Tavuk ve Hindi", "ogeler": [{"besin_id": "eriste_kuru", "miktar": 75}, {"besin_id": "tavuk_gogsu_cig", "miktar": 150}, {"besin_id": "beyaz_lahana", "miktar": 60}, {"besin_id": "havuc", "miktar": 30.5}, {"besin_id": "sarimsak", "miktar": 3}, {"besin_id": "soya_sosu", "miktar": 16.2}, {"besin_id": "aycicek_yagi", "miktar": 9.2}]},
+  {"id": "hazir_izgara_hindi_ve_kinoa", "menu_adi": "Izgara Hindi ve Kinoa", "kategori": "Tavuk ve Hindi", "ogeler": [{"besin_id": "hindi_gogsu_cig", "miktar": 180}, {"besin_id": "kinoa_cig", "miktar": 55}, {"besin_id": "ispanak", "miktar": 50}, {"besin_id": "domates", "miktar": 61.5}, {"besin_id": "zeytinyagi", "miktar": 9.1}]},
+  {"id": "hazir_ev_yemegi", "menu_adi": "Ev Yemeği", "kategori": "Et", "ogeler": [{"besin_id": "dana_kiyma_20_yagli_cig", "miktar": 130}, {"besin_id": "sogan", "miktar": 27.5}, {"besin_id": "bulgur_cig", "miktar": 60}, {"besin_id": "domates", "miktar": 61.5}, {"besin_id": "salatalik", "miktar": 60}, {"besin_id": "tereyagi", "miktar": 5}]},
+  {"id": "hazir_biftek_ve_patates", "menu_adi": "Biftek ve Patates", "kategori": "Et", "ogeler": [{"besin_id": "dana_biftek_cig", "miktar": 200}, {"besin_id": "patates_cig", "miktar": 213}, {"besin_id": "tereyagi", "miktar": 10}]},
+  {"id": "hazir_kuzu_pirzola_ve_salata", "menu_adi": "Kuzu Pirzola ve Salata", "kategori": "Et", "ogeler": [{"besin_id": "kuzu_pirzola_cig", "miktar": 200}, {"besin_id": "marul", "miktar": 72}, {"besin_id": "domates", "miktar": 123}, {"besin_id": "salatalik", "miktar": 60}, {"besin_id": "zeytinyagi", "miktar": 9.1}, {"besin_id": "limon", "miktar": 21}]},
+  {"id": "hazir_kiymali_patates_yemegi", "menu_adi": "Kıymalı Patates Yemeği", "kategori": "Et", "ogeler": [{"besin_id": "dana_kiyma_20_yagli_cig", "miktar": 75}, {"besin_id": "patates_cig", "miktar": 213}, {"besin_id": "sogan", "miktar": 55}, {"besin_id": "domates_salcasi", "miktar": 8}, {"besin_id": "aycicek_yagi", "miktar": 9.2}]},
+  {"id": "hazir_etli_nohut_ve_pilav", "menu_adi": "Etli Nohut ve Pilav", "kategori": "Et", "ogeler": [{"besin_id": "kuzu_eti_cig", "miktar": 90}, {"besin_id": "nohut_cig", "miktar": 60}, {"besin_id": "sogan", "miktar": 27.5}, {"besin_id": "domates_salcasi", "miktar": 8}, {"besin_id": "zeytinyagi", "miktar": 9.1}, {"besin_id": "beyaz_pirinc_cig", "miktar": 50}, {"besin_id": "tereyagi", "miktar": 5}]},
+  {"id": "hazir_etli_kuru_fasulye_ve_pilav", "menu_adi": "Etli Kuru Fasulye ve Pilav", "kategori": "Et", "ogeler": [{"besin_id": "kuzu_eti_cig", "miktar": 90}, {"besin_id": "kuru_fasulye_cig", "miktar": 60}, {"besin_id": "sogan", "miktar": 27.5}, {"besin_id": "domates_salcasi", "miktar": 8}, {"besin_id": "aycicek_yagi", "miktar": 9.2}, {"besin_id": "beyaz_pirinc_cig", "miktar": 50}, {"besin_id": "tereyagi", "miktar": 5}]},
+  {"id": "hazir_karniyarik_ve_pilav", "menu_adi": "Karnıyarık ve Pilav", "kategori": "Et", "ogeler": [{"besin_id": "patlican", "miktar": 250}, {"besin_id": "dana_kiyma_20_yagli_cig", "miktar": 65}, {"besin_id": "sogan", "miktar": 55}, {"besin_id": "domates", "miktar": 61.5}, {"besin_id": "sivri_biber", "miktar": 22.5}, {"besin_id": "sarimsak", "miktar": 1.5}, {"besin_id": "domates_salcasi", "miktar": 8}, {"besin_id": "zeytinyagi", "miktar": 18.2}, {"besin_id": "beyaz_pirinc_cig", "miktar": 50}, {"besin_id": "tereyagi", "miktar": 5}]},
+  {"id": "hazir_kiymali_ispanak_ve_yogurt", "menu_adi": "Kıymalı Ispanak ve Yoğurt", "kategori": "Et", "ogeler": [{"besin_id": "ispanak", "miktar": 250}, {"besin_id": "dana_kiyma_20_yagli_cig", "miktar": 60}, {"besin_id": "sogan", "miktar": 55}, {"besin_id": "domates_salcasi", "miktar": 8}, {"besin_id": "zeytinyagi", "miktar": 9.1}, {"besin_id": "tam_yagli_yogurt", "miktar": 100}]},
+  {"id": "hazir_etli_biber_dolmasi_ve_yogurt", "menu_adi": "Etli Biber Dolması ve Yoğurt", "kategori": "Et", "ogeler": [{"besin_id": "yesil_biber", "miktar": 238}, {"besin_id": "dana_kiyma_20_yagli_cig", "miktar": 50}, {"besin_id": "beyaz_pirinc_cig", "miktar": 50}, {"besin_id": "sogan", "miktar": 55}, {"besin_id": "domates_salcasi", "miktar": 8}, {"besin_id": "zeytinyagi", "miktar": 9.1}, {"besin_id": "tam_yagli_yogurt", "miktar": 100}]},
+  {"id": "hazir_kiymali_bezelye", "menu_adi": "Kıymalı Bezelye", "kategori": "Et", "ogeler": [{"besin_id": "bezelye", "miktar": 150}, {"besin_id": "dana_kiyma_20_yagli_cig", "miktar": 60}, {"besin_id": "patates_cig", "miktar": 53.25}, {"besin_id": "havuc", "miktar": 30.5}, {"besin_id": "sogan", "miktar": 27.5}, {"besin_id": "domates_salcasi", "miktar": 8}, {"besin_id": "zeytinyagi", "miktar": 9.1}]},
+  {"id": "hazir_kiymali_meksika_fasulyesi_ve_pilav", "menu_adi": "Kıymalı Meksika Fasulyesi ve Pilav", "kategori": "Et", "ogeler": [{"besin_id": "kirmizi_fasulye_cig", "miktar": 50}, {"besin_id": "dana_kiyma_20_yagli_cig", "miktar": 100}, {"besin_id": "domates_sosu", "miktar": 124.8}, {"besin_id": "sogan", "miktar": 55}, {"besin_id": "misir", "miktar": 40}, {"besin_id": "pul_biber", "miktar": 1}, {"besin_id": "beyaz_pirinc_cig", "miktar": 40}]},
+  {"id": "hazir_ev_yapimi_hamburger", "menu_adi": "Ev Yapımı Hamburger", "kategori": "Et", "ogeler": [{"besin_id": "beyaz_ekmek", "miktar": 58}, {"besin_id": "dana_kiyma_20_yagli_cig", "miktar": 150}, {"besin_id": "cedar_peyniri", "miktar": 28}, {"besin_id": "domates", "miktar": 30.75}, {"besin_id": "marul", "miktar": 24}, {"besin_id": "sogan", "miktar": 27.5}]},
+  {"id": "hazir_firinda_somon_ve_sebze", "menu_adi": "Fırında Somon ve Sebze", "kategori": "Balık ve Deniz Ürünleri", "ogeler": [{"besin_id": "somon_cig", "miktar": 180}, {"besin_id": "patates_cig", "miktar": 106.5}, {"besin_id": "brokoli", "miktar": 150}, {"besin_id": "zeytinyagi", "miktar": 9.1}, {"besin_id": "limon", "miktar": 21}]},
+  {"id": "hazir_izgara_levrek_ve_salata", "menu_adi": "Izgara Levrek ve Salata", "kategori": "Balık ve Deniz Ürünleri", "ogeler": [{"besin_id": "levrek_cig", "miktar": 250}, {"besin_id": "roka", "miktar": 40}, {"besin_id": "domates", "miktar": 123}, {"besin_id": "sogan", "miktar": 27.5}, {"besin_id": "zeytinyagi", "miktar": 9.1}, {"besin_id": "limon", "miktar": 42}]},
+  {"id": "hazir_balik_ekmek", "menu_adi": "Balık Ekmek", "kategori": "Balık ve Deniz Ürünleri", "ogeler": [{"besin_id": "uskumru_cig", "miktar": 120}, {"besin_id": "beyaz_ekmek", "miktar": 87}, {"besin_id": "sogan", "miktar": 27.5}, {"besin_id": "marul", "miktar": 24}, {"besin_id": "limon", "miktar": 21}]},
+  {"id": "hazir_karides_guvec", "menu_adi": "Karides Güveç", "kategori": "Balık ve Deniz Ürünleri", "ogeler": [{"besin_id": "karides_cig", "miktar": 150}, {"besin_id": "mantar", "miktar": 80}, {"besin_id": "domates", "miktar": 123}, {"besin_id": "sivri_biber", "miktar": 45}, {"besin_id": "sogan", "miktar": 27.5}, {"besin_id": "tereyagi", "miktar": 10}, {"besin_id": "sarimsak", "miktar": 3}, {"besin_id": "beyaz_ekmek", "miktar": 58}]},
+  {"id": "hazir_somonlu_pirinc_kasesi", "menu_adi": "Somonlu Pirinç Kasesi", "kategori": "Balık ve Deniz Ürünleri", "ogeler": [{"besin_id": "somon_cig", "miktar": 150}, {"besin_id": "beyaz_pirinc_cig", "miktar": 65}, {"besin_id": "salatalik", "miktar": 60}, {"besin_id": "avokado", "miktar": 50.25}, {"besin_id": "soya_sosu", "miktar": 16.2}, {"besin_id": "susam", "miktar": 5}]},
+  {"id": "hazir_kuru_fasulye_ve_pilav", "menu_adi": "Kuru Fasulye ve Pilav", "kategori": "Sebze ve Bakliyat", "ogeler": [{"besin_id": "kuru_fasulye_cig", "miktar": 75}, {"besin_id": "sogan", "miktar": 27.5}, {"besin_id": "domates_salcasi", "miktar": 8}, {"besin_id": "aycicek_yagi", "miktar": 9.2}, {"besin_id": "beyaz_pirinc_cig", "miktar": 50}, {"besin_id": "tereyagi", "miktar": 5}]},
+  {"id": "hazir_nohut_yemegi_ve_pilav", "menu_adi": "Nohut Yemeği ve Pilav", "kategori": "Sebze ve Bakliyat", "ogeler": [{"besin_id": "nohut_cig", "miktar": 75}, {"besin_id": "sogan", "miktar": 27.5}, {"besin_id": "domates_salcasi", "miktar": 8}, {"besin_id": "zeytinyagi", "miktar": 9.1}, {"besin_id": "beyaz_pirinc_cig", "miktar": 50}, {"besin_id": "tereyagi", "miktar": 5}]},
+  {"id": "hazir_yesil_mercimek_yemegi_ve_yogurt", "menu_adi": "Yeşil Mercimek Yemeği ve Yoğurt", "kategori": "Sebze ve Bakliyat", "ogeler": [{"besin_id": "mercimek_cig", "miktar": 75}, {"besin_id": "havuc", "miktar": 30.5}, {"besin_id": "sogan", "miktar": 55}, {"besin_id": "domates_salcasi", "miktar": 8}, {"besin_id": "zeytinyagi", "miktar": 9.1}, {"besin_id": "tam_yagli_yogurt", "miktar": 100}]},
+  {"id": "hazir_zeytinyagli_taze_fasulye", "menu_adi": "Zeytinyağlı Taze Fasulye", "kategori": "Sebze ve Bakliyat", "ogeler": [{"besin_id": "yesil_fasulye", "miktar": 190}, {"besin_id": "domates", "miktar": 123}, {"besin_id": "sogan", "miktar": 82.5}, {"besin_id": "zeytinyagi", "miktar": 22.75}]},
+  {"id": "hazir_zeytinyagli_pirasa", "menu_adi": "Zeytinyağlı Pırasa", "kategori": "Sebze ve Bakliyat", "ogeler": [{"besin_id": "pirasa", "miktar": 200}, {"besin_id": "havuc", "miktar": 61}, {"besin_id": "beyaz_pirinc_cig", "miktar": 10}, {"besin_id": "zeytinyagi", "miktar": 22.75}, {"besin_id": "limon", "miktar": 21}]},
+  {"id": "hazir_zeytinyagli_barbunya", "menu_adi": "Zeytinyağlı Barbunya", "kategori": "Sebze ve Bakliyat", "ogeler": [{"besin_id": "barbunya_cig", "miktar": 70}, {"besin_id": "havuc", "miktar": 30.5}, {"besin_id": "patates_cig", "miktar": 53.25}, {"besin_id": "domates", "miktar": 61.5}, {"besin_id": "sogan", "miktar": 55}, {"besin_id": "sarimsak", "miktar": 3}, {"besin_id": "zeytinyagi", "miktar": 18.2}]},
+  {"id": "hazir_imam_bayildi", "menu_adi": "İmam Bayıldı", "kategori": "Sebze ve Bakliyat", "ogeler": [{"besin_id": "patlican", "miktar": 250}, {"besin_id": "domates", "miktar": 123}, {"besin_id": "sogan", "miktar": 82.5}, {"besin_id": "sarimsak", "miktar": 6}, {"besin_id": "sivri_biber", "miktar": 45}, {"besin_id": "zeytinyagi", "miktar": 27.3}]},
+  {"id": "hazir_turlu", "menu_adi": "Türlü", "kategori": "Sebze ve Bakliyat", "ogeler": [{"besin_id": "patlican", "miktar": 100}, {"besin_id": "kabak", "miktar": 98}, {"besin_id": "patates_cig", "miktar": 106.5}, {"besin_id": "sivri_biber", "miktar": 45}, {"besin_id": "domates", "miktar": 123}, {"besin_id": "sogan", "miktar": 55}, {"besin_id": "sarimsak", "miktar": 3}, {"besin_id": "zeytinyagi", "miktar": 13.65}]},
+  {"id": "hazir_mucver_ve_yogurt", "menu_adi": "Mücver ve Yoğurt", "kategori": "Sebze ve Bakliyat", "ogeler": [{"besin_id": "kabak", "miktar": 196}, {"besin_id": "yumurta_tam", "miktar": 52}, {"besin_id": "havuc", "miktar": 30.5}, {"besin_id": "un_bugday", "miktar": 25}, {"besin_id": "taze_sogan", "miktar": 30}, {"besin_id": "dereotu", "miktar": 5}, {"besin_id": "aycicek_yagi", "miktar": 18.4}, {"besin_id": "tam_yagli_yogurt", "miktar": 100}]},
+  {"id": "hazir_domatesli_bulgur_pilavi_ve_yogurt", "menu_adi": "Domatesli Bulgur Pilavı ve Yoğurt", "kategori": "Sebze ve Bakliyat", "ogeler": [{"besin_id": "bulgur_cig", "miktar": 75}, {"besin_id": "domates", "miktar": 123}, {"besin_id": "sivri_biber", "miktar": 45}, {"besin_id": "sogan", "miktar": 55}, {"besin_id": "zeytinyagi", "miktar": 9.1}, {"besin_id": "tam_yagli_yogurt", "miktar": 150}]},
+  {"id": "hazir_kumpir", "menu_adi": "Kumpir", "kategori": "Sebze ve Bakliyat", "ogeler": [{"besin_id": "patates_cig", "miktar": 319.5}, {"besin_id": "tereyagi", "miktar": 15}, {"besin_id": "kasar_peyniri", "miktar": 40}, {"besin_id": "misir", "miktar": 40}, {"besin_id": "mayonez", "miktar": 13.8}]},
+  {"id": "hazir_mercimek_corbasi", "menu_adi": "Mercimek Çorbası", "kategori": "Çorba", "ogeler": [{"besin_id": "kirmizi_mercimek_cig", "miktar": 45}, {"besin_id": "sogan", "miktar": 27.5}, {"besin_id": "havuc", "miktar": 15.25}, {"besin_id": "patates_cig", "miktar": 53.25}, {"besin_id": "un_bugday", "miktar": 3}, {"besin_id": "tereyagi", "miktar": 5}, {"besin_id": "aycicek_yagi", "miktar": 4.6}, {"besin_id": "limon", "miktar": 21}, {"besin_id": "beyaz_ekmek", "miktar": 58}]},
+  {"id": "hazir_ezogelin_corbasi", "menu_adi": "Ezogelin Çorbası", "kategori": "Çorba", "ogeler": [{"besin_id": "kirmizi_mercimek_cig", "miktar": 35}, {"besin_id": "beyaz_pirinc_cig", "miktar": 7}, {"besin_id": "bulgur_cig", "miktar": 5}, {"besin_id": "sogan", "miktar": 27.5}, {"besin_id": "domates_salcasi", "miktar": 4}, {"besin_id": "tereyagi", "miktar": 5}, {"besin_id": "nane_kuru", "miktar": 0.5}, {"besin_id": "limon", "miktar": 21}, {"besin_id": "beyaz_ekmek", "miktar": 58}]},
+  {"id": "hazir_kremali_mantar_corbasi", "menu_adi": "Kremalı Mantar Çorbası", "kategori": "Çorba", "ogeler": [{"besin_id": "mantar", "miktar": 100}, {"besin_id": "krema", "miktar": 50.5}, {"besin_id": "tam_yagli_sut", "miktar": 100}, {"besin_id": "un_bugday", "miktar": 7}, {"besin_id": "tereyagi", "miktar": 7}]},
+  {"id": "hazir_kremali_brokoli_corbasi", "menu_adi": "Kremalı Brokoli Çorbası", "kategori": "Çorba", "ogeler": [{"besin_id": "brokoli", "miktar": 150}, {"besin_id": "patates_cig", "miktar": 53.25}, {"besin_id": "sogan", "miktar": 27.5}, {"besin_id": "krema", "miktar": 50.5}, {"besin_id": "tam_yagli_sut", "miktar": 100}, {"besin_id": "tereyagi", "miktar": 5}]},
+  {"id": "hazir_eristeli_tavuk_corbasi", "menu_adi": "Erişteli Tavuk Çorbası", "kategori": "Çorba", "ogeler": [{"besin_id": "tavuk_gogsu_cig", "miktar": 80}, {"besin_id": "eriste_kuru", "miktar": 20}, {"besin_id": "havuc", "miktar": 30.5}, {"besin_id": "tereyagi", "miktar": 5}, {"besin_id": "limon", "miktar": 21}]},
+  {"id": "hazir_izgara_tavuklu_salata", "menu_adi": "Izgara Tavuklu Salata", "kategori": "Salata ve Meze", "ogeler": [{"besin_id": "tavuk_gogsu_cig", "miktar": 200}, {"besin_id": "marul", "miktar": 72}, {"besin_id": "domates", "miktar": 123}, {"besin_id": "salatalik", "miktar": 80}, {"besin_id": "misir", "miktar": 40}, {"besin_id": "zeytinyagi", "miktar": 9.1}, {"besin_id": "limon", "miktar": 21}]},
+  {"id": "hazir_ton_balikli_salata", "menu_adi": "Ton Balıklı Salata", "kategori": "Salata ve Meze", "ogeler": [{"besin_id": "ton_baligi_konserve_suda", "miktar": 120}, {"besin_id": "marul", "miktar": 72}, {"besin_id": "domates", "miktar": 123}, {"besin_id": "salatalik", "miktar": 60}, {"besin_id": "misir", "miktar": 50}, {"besin_id": "zeytinyagi", "miktar": 9.1}, {"besin_id": "limon", "miktar": 21}]},
+  {"id": "hazir_coban_salata", "menu_adi": "Çoban Salata", "kategori": "Salata ve Meze", "ogeler": [{"besin_id": "domates", "miktar": 184.5}, {"besin_id": "salatalik", "miktar": 120}, {"besin_id": "sivri_biber", "miktar": 45}, {"besin_id": "sogan", "miktar": 27.5}, {"besin_id": "maydanoz", "miktar": 5}, {"besin_id": "zeytinyagi", "miktar": 9.1}, {"besin_id": "limon", "miktar": 21}]},
+  {"id": "hazir_kinoa_salatasi", "menu_adi": "Kinoa Salatası", "kategori": "Salata ve Meze", "ogeler": [{"besin_id": "kinoa_cig", "miktar": 55}, {"besin_id": "salatalik", "miktar": 60}, {"besin_id": "domates", "miktar": 61.5}, {"besin_id": "beyaz_peynir", "miktar": 40}, {"besin_id": "nane", "miktar": 3}, {"besin_id": "zeytinyagi", "miktar": 9.1}, {"besin_id": "limon", "miktar": 21}]},
+  {"id": "hazir_mercimek_salatasi", "menu_adi": "Mercimek Salatası", "kategori": "Salata ve Meze", "ogeler": [{"besin_id": "mercimek_cig", "miktar": 65}, {"besin_id": "taze_sogan", "miktar": 30}, {"besin_id": "maydanoz", "miktar": 10}, {"besin_id": "kirmizi_biber", "miktar": 59.5}, {"besin_id": "zeytinyagi", "miktar": 9.1}, {"besin_id": "limon", "miktar": 21}]},
+  {"id": "hazir_piyaz", "menu_adi": "Piyaz", "kategori": "Salata ve Meze", "ogeler": [{"besin_id": "kuru_fasulye_cig", "miktar": 50}, {"besin_id": "yumurta_haslanmis", "miktar": 52}, {"besin_id": "kirmizi_sogan", "miktar": 55}, {"besin_id": "domates", "miktar": 61.5}, {"besin_id": "maydanoz", "miktar": 10}, {"besin_id": "zeytinyagi", "miktar": 13.65}, {"besin_id": "sirke", "miktar": 10.1}]},
+  {"id": "hazir_kisir", "menu_adi": "Kısır", "kategori": "Salata ve Meze", "ogeler": [{"besin_id": "bulgur_cig", "miktar": 60}, {"besin_id": "domates_salcasi", "miktar": 8}, {"besin_id": "taze_sogan", "miktar": 30}, {"besin_id": "maydanoz", "miktar": 10}, {"besin_id": "marul", "miktar": 24}, {"besin_id": "zeytinyagi", "miktar": 13.65}, {"besin_id": "limon", "miktar": 42}]},
+  {"id": "hazir_patates_salatasi", "menu_adi": "Patates Salatası", "kategori": "Salata ve Meze", "ogeler": [{"besin_id": "patates_cig", "miktar": 319.5}, {"besin_id": "taze_sogan", "miktar": 30}, {"besin_id": "maydanoz", "miktar": 10}, {"besin_id": "zeytinyagi", "miktar": 13.65}, {"besin_id": "limon", "miktar": 21}]},
+  {"id": "hazir_cacik", "menu_adi": "Cacık", "kategori": "Salata ve Meze", "ogeler": [{"besin_id": "tam_yagli_yogurt", "miktar": 200}, {"besin_id": "salatalik", "miktar": 100}, {"besin_id": "sarimsak", "miktar": 3}, {"besin_id": "nane_kuru", "miktar": 1}, {"besin_id": "zeytinyagi", "miktar": 4.55}]},
+  {"id": "hazir_muzlu_fistik_ezmeli_smoothie", "menu_adi": "Muzlu Fıstık Ezmeli Smoothie", "kategori": "Ara Öğün", "ogeler": [{"besin_id": "yarim_yagli_sut", "miktar": 250}, {"besin_id": "muz", "miktar": 118}, {"besin_id": "fistik_ezmesi", "miktar": 16}, {"besin_id": "yulaf_ezmesi_cig", "miktar": 20}]},
+  {"id": "hazir_cilekli_yogurtlu_smoothie", "menu_adi": "Çilekli Yoğurtlu Smoothie", "kategori": "Ara Öğün", "ogeler": [{"besin_id": "tam_yagli_yogurt", "miktar": 150}, {"besin_id": "yarim_yagli_sut", "miktar": 100}, {"besin_id": "cilek", "miktar": 150}, {"besin_id": "bal", "miktar": 10.5}]},
+  {"id": "hazir_cilekli_chia_puding", "menu_adi": "Çilekli Chia Puding", "kategori": "Ara Öğün", "ogeler": [{"besin_id": "chia_tohumu", "miktar": 25}, {"besin_id": "yarim_yagli_sut", "miktar": 200}, {"besin_id": "cilek", "miktar": 80}, {"besin_id": "bal", "miktar": 10.5}]},
+  {"id": "hazir_suzme_yogurt_ve_kuruyemis", "menu_adi": "Süzme Yoğurt ve Kuruyemiş", "kategori": "Ara Öğün", "ogeler": [{"besin_id": "suzme_yogurt", "miktar": 200}, {"besin_id": "ceviz", "miktar": 15}, {"besin_id": "badem", "miktar": 15}, {"besin_id": "bal", "miktar": 10.5}]},
+  {"id": "hazir_elma_ve_fistik_ezmesi", "menu_adi": "Elma ve Fıstık Ezmesi", "kategori": "Ara Öğün", "ogeler": [{"besin_id": "elma", "miktar": 182}, {"besin_id": "fistik_ezmesi", "miktar": 24}]},
+  {"id": "hazir_meyve_tabagi", "menu_adi": "Meyve Tabağı", "kategori": "Ara Öğün", "ogeler": [{"besin_id": "elma", "miktar": 91}, {"besin_id": "muz", "miktar": 59}, {"besin_id": "portakal", "miktar": 131}, {"besin_id": "kivi", "miktar": 69}, {"besin_id": "cilek", "miktar": 60}]}
 ]
